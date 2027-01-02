@@ -5,7 +5,7 @@ import {
   Activity, Stethoscope, Building2, FileText, ArrowRight, MessageCircle,
   Users, Calendar, Award, Filter, Check, Info, FlaskConical, BadgeCheck,
   ExternalLink, Plus, Trash2, Scale, Home, Microscope, Wind, Ear,
-  Sparkles, AlertCircle, Tag, RotateCcw
+  Sparkles, AlertCircle, Tag, RotateCcw, Mail
 } from 'lucide-react';
 
 import veraCareLogo from './assets/vera-care-logo.jpg';
@@ -2758,8 +2758,8 @@ export default function App() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#212121]">All Pathology Tests A–Z ({filtered.length})</h1>
-            <p className="text-xs text-[#666666]">Indicative standard Pune rates — Free Home Sample Collection in Ravet &amp; PCMC.</p>
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#212121]">Pathology Tests A–Z ({filtered.length})</h1>
+            <p className="text-xs text-[#666666]">Blood &amp; Urine Pathology — Home Sample Collection (Free within 10 km of Ravet lab).</p>
           </div>
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search CBC, Sugar PP, Thyroid, Dengue..." className="w-full sm:w-72 px-3.5 py-2 text-sm bg-white border border-[#E5E7EB] rounded-lg" />
         </div>
@@ -2814,9 +2814,9 @@ export default function App() {
   const ScansPage = () => (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
       <div>
-        <span className="text-xs font-bold uppercase text-[#FF6F61]">97 Sonigara Bizz, Ravet</span>
+        <span className="text-xs font-bold uppercase text-[#FF6F61]">Diagnostic Tests • 97 Sonigara Bizz, Ravet</span>
         <h1 className="text-2xl sm:text-3xl font-bold text-[#212121] mt-1">In-House Cardiac, Pulmonary &amp; Audiology</h1>
-        <p className="text-sm text-[#666666] mt-1 mb-5">Center Visit Only — walk-in or pre-booked priority slots.</p>
+        <p className="text-sm text-[#666666] mt-1 mb-5">Non-blood diagnostic tests (ECG, TMT, PFT, Audiometry &amp; Imaging) — walk-in or pre-booked priority slots.</p>
         <div className="grid md:grid-cols-2 gap-5">
           {SCANS.filter((s) => s.inHouse).map((s) => (
             <div key={s.id} className="bg-white rounded-xl border border-[#E5E7EB] p-5 flex flex-col justify-between">
@@ -3002,27 +3002,93 @@ export default function App() {
   // ============================================================================
   // 15. PAGE 8: ABOUT & CONTACT (#contact)
   // ============================================================================
-  const ContactPage = () => (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <div className="bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-8 grid lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-7 space-y-4">
-          <span className="text-xs font-bold uppercase text-[#FF6F61]">About Vera Care Diagnostics</span>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#212121]">5.0★ Rated Diagnostic Center in Ravet, Pune</h1>
-          <p className="text-sm text-[#666666] leading-relaxed">
-            Located at 97 Sonigara Bizz on Aundh–Ravet BRTS Road, Vera Care Diagnostics offers automated pathology, in-house ECG, TMT, PFT, Audiometry, and Free Home Sample Collection across Ravet, Kiwale, Punawale &amp; PCMC.
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <a href={CLINIC.instagram} target="_blank" rel="noopener noreferrer" className="px-3.5 py-2 rounded-lg bg-[#F1F4F6] text-xs font-bold text-[#212121] flex items-center gap-1.5"><Instagram className="w-4 h-4 text-pink-600" /> Instagram</a>
-            <a href={CLINIC.linkedin} target="_blank" rel="noopener noreferrer" className="px-3.5 py-2 rounded-lg bg-[#F1F4F6] text-xs font-bold text-[#212121] flex items-center gap-1.5"><Linkedin className="w-4 h-4 text-blue-700" /> LinkedIn</a>
+  
+  // const ContactPage = () => (
+  //   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+  //     <div className="bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-8 grid lg:grid-cols-12 gap-8">
+  //       <div className="lg:col-span-7 space-y-4">
+  //         <span className="text-xs font-bold uppercase text-[#FF6F61]">About Vera Care Diagnostics</span><br></br>
+  //         <h2 className="text-2xl sm:text-3xl font-bold text-[#212121]">5.0★ Rated Diagnostic Center in Ravet, Pune</h2>
+  //         <p className="text-xs font-bold text-[#0B4F6C] flex items-center gap-2">
+  //           <BadgeCheck className="w-4 h-4 text-[#1AAB2A] shrink-0" /> ISO 9001:2015 • IAF Accredited
+  //         </p>
+  //         <p className="text-sm text-[#666666] leading-relaxed">
+  //           Located at 97 Sonigara Bizz on Aundh–Ravet BRTS Road, Vera Care Diagnostics offers automated pathology, in-house ECG, TMT, PFT, Audiometry, and Free Home Sample Collection across Ravet, Kiwale, Punawale &amp; PCMC.
+  //         </p>
+  //         <div className="flex flex-wrap gap-2">
+  //           <a href={CLINIC.instagram} target="_blank" rel="noopener noreferrer" className="px-3.5 py-2 rounded-lg bg-[#F1F4F6] text-xs font-bold text-[#212121] flex items-center gap-1.5"><Instagram className="w-4 h-4 text-pink-600" /> Instagram</a>
+  //           <a href={CLINIC.linkedin} target="_blank" rel="noopener noreferrer" className="px-3.5 py-2 rounded-lg bg-[#F1F4F6] text-xs font-bold text-[#212121] flex items-center gap-1.5"><Linkedin className="w-4 h-4 text-blue-700" /> LinkedIn</a>
+  //         </div>
+  //       </div>
+  //       <div className="lg:col-span-5 bg-[#F1F4F6] rounded-xl p-5 space-y-3 text-sm">
+  //         <p className="font-bold text-[#212121] flex items-start gap-2"><MapPin className="w-4 h-4 text-[#FF6F61] shrink-0 mt-1" /> {CLINIC.address}</p>
+  //         <p className="text-[#666666] flex items-center gap-2"><Clock className="w-4 h-4 text-[#FF6F61]" /> {CLINIC.hoursWeekday} | {CLINIC.hoursSunday}</p>
+  //         <a href={CLINIC.phoneTel} className="font-bold text-[#FF6F61] flex items-center gap-2 hover:underline"><Phone className="w-4 h-4" /> {CLINIC.phoneDisplay}</a>
+  //         <a href={`mailto:${CLINIC.email}`} className="font-semibold text-[#212121] flex items-center gap-2 hover:text-[#FF6F61] break-all">
+  //           <Mail className="w-4 h-4 text-[#FF6F61] shrink-0" /> {CLINIC.email}
+  //         </a>
+  //         <a href={CLINIC.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-2 w-full py-2.5 bg-[#1AAB2A] hover:bg-green-700 text-white text-xs font-bold rounded-lg flex items-center justify-center gap-1.5">
+  //           <MapPin className="w-4 h-4" /> Open in Google Maps <ExternalLink className="w-3.5 h-3.5" />
+  //         </a>
+  //       </div>
+  //     </div>
+  //   </div>
+  // );
+
+    const ContactPage = () => (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div className="bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-8 space-y-6">
+        <div className="grid lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-7 space-y-4">
+            <span className="text-xs font-bold uppercase text-[#FF6F61]">About Vera Care Diagnostics</span>
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#212121]">
+              {CLINIC.rating}★ Rated Diagnostic Center in Ravet, Pune
+              </h1>
+              <p className="text-xs font-bold text-[#0B4F6C] flex items-center gap-2">
+                <BadgeCheck className="w-4 h-4 text-[#1AAB2A] shrink-0" /> ISO 9001:2015 • IAF Accredited
+              </p>
+            <p className="text-sm text-[#666666] leading-relaxed">
+              Located at 97 Sonigara Bizz on Aundh–Ravet BRTS Road, Vera Care Diagnostics offers automated pathology, in-house ECG, TMT, PFT, Audiometry, and Home Sample Collection (free within 10 km of our lab) across PCMC.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <a href={CLINIC.instagram} target="_blank" rel="noopener noreferrer" className="px-3.5 py-2 rounded-lg bg-[#F1F4F6] text-xs font-bold text-[#212121] flex items-center gap-1.5">
+                <Instagram className="w-4 h-4 text-pink-600" /> Instagram
+              </a>
+              <a href={CLINIC.linkedin} target="_blank" rel="noopener noreferrer" className="px-3.5 py-2 rounded-lg bg-[#F1F4F6] text-xs font-bold text-[#212121] flex items-center gap-1.5">
+                <Linkedin className="w-4 h-4 text-blue-700" /> LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 bg-[#F1F4F6] rounded-xl p-5 space-y-3 text-sm">
+            <p className="font-bold text-[#212121] flex items-start gap-2">
+              <MapPin className="w-4 h-4 text-[#FF6F61] shrink-0 mt-1" /> {CLINIC.address}
+            </p>
+            <p className="text-[#666666] flex items-center gap-2">
+              <Clock className="w-4 h-4 text-[#FF6F61]" /> {CLINIC.hoursWeekday} | {CLINIC.hoursSunday}
+            </p>
+            <a href={CLINIC.phoneTel} className="font-bold text-[#FF6F61] flex items-center gap-2 hover:underline">
+              <Phone className="w-4 h-4" /> {CLINIC.phoneDisplay}
+            </a>
+            <a href={`mailto:${CLINIC.email}`} className="font-semibold text-[#212121] flex items-center gap-2 hover:text-[#FF6F61] break-all">
+              <Mail className="w-4 h-4 text-[#FF6F61] shrink-0" /> {CLINIC.email}
+            </a>
+            <a href={CLINIC.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-2 w-full py-2.5 bg-[#1AAB2A] hover:bg-green-700 text-white text-xs font-bold rounded-lg flex items-center justify-center gap-1.5">
+              <MapPin className="w-4 h-4" /> Open in Google Maps <ExternalLink className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
-        <div className="lg:col-span-5 bg-[#F1F4F6] rounded-xl p-5 space-y-3 text-sm">
-          <p className="font-bold text-[#212121] flex items-start gap-2"><MapPin className="w-4 h-4 text-[#FF6F61] shrink-0 mt-1" /> {CLINIC.address}</p>
-          <p className="text-[#666666] flex items-center gap-2"><Clock className="w-4 h-4 text-[#FF6F61]" /> {CLINIC.hoursWeekday} | {CLINIC.hoursSunday}</p>
-          <a href={CLINIC.phoneTel} className="font-bold text-[#FF6F61] flex items-center gap-2 hover:underline"><Phone className="w-4 h-4" /> {CLINIC.phoneDisplay}</a>
-          <a href={CLINIC.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-2 w-full py-2.5 bg-[#1AAB2A] hover:bg-green-700 text-white text-xs font-bold rounded-lg flex items-center justify-center gap-1.5">
-            <MapPin className="w-4 h-4" /> Open in Google Maps <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+
+        {/* Embedded Interactive Google Map */}
+        <div className="rounded-2xl overflow-hidden border border-[#E5E7EB] h-72 sm:h-80 bg-[#F1F4F6]">
+          <iframe
+            title="Vera Care Diagnostics Ravet Map"
+            src="https://www.google.com/maps?q=Vera+Care+Diagnostics+97+Sonigara+Bizz+Ravet+Pune&output=embed"
+            className="w-full h-full border-0"
+            loading="lazy"
+            allowFullScreen
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </div>
       </div>
     </div>
@@ -3170,7 +3236,7 @@ export default function App() {
         {/* 1. 6 Core Services Grid */}
         <section className="space-y-4">
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-[#212121]">Diagnostic &amp; Testing Services</h2>
+            <h2 className="text-xl sm:text-2xl font-bold text-[#212121]">Diagnostics &amp; Testing Services</h2>
             <p className="text-xs sm:text-sm text-[#666666]">Clear distinction between In-House services at our Ravet center and Outsourced partner tests.</p>
           </div>
 
@@ -3995,8 +4061,8 @@ export default function App() {
     ['Home', 'home'],
     ['Health Score', 'health-score'],
     ['Packages', 'packages'],
-    ['All Tests', 'tests'],
-    ['ECG / TMT / PFT', 'scans'],
+    ['Pathology Tests', 'tests'],
+    ['Diagnostic Tests', 'scans'],
     ['Services', 'services'],
     ['Corporate & TPA', 'corporate'],
     ['Contact', 'contact']
@@ -4184,12 +4250,12 @@ export default function App() {
       <footer className="bg-[#1E293B] text-slate-300 pt-12 pb-20 sm:pb-10 text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-slate-700">
           <div className="space-y-3">
-            <BrandLogo dark />
-            <p className="text-slate-400 leading-relaxed">{CLINIC.address}</p>
+            <BrandLogo dark /> <br></br>
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-teal-300 font-bold text-[11px]">
               <BadgeCheck className="w-3.5 h-3.5 text-[#8DC63F] shrink-0" />
               <span>ISO 9001:2015 • IAF Accredited</span>
             </div>
+            <p className="text-slate-400 leading-relaxed">{CLINIC.address}</p>
             <div>
               <a href={CLINIC.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[#1AAB2A] font-bold hover:underline">
                 <MapPin className="w-3.5 h-3.5" /> Open in Google Maps <ExternalLink className="w-3 h-3" />
@@ -4224,7 +4290,7 @@ export default function App() {
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-slate-400 flex flex-col sm:flex-row justify-between gap-2">
           <p>© {new Date().getFullYear()} Vera Care Diagnostics, Ravet, Pune. All rights reserved.</p>
-          <p>5.0★ Google Rated • In-House Pathology, ECG, TMT, PFT &amp; Audiometry</p>
+          <p>ISO 9001:2015 (IAF Accredited) • 5.0★ Google Rated • In-House Pathology, ECG, TMT, PFT &amp; Audiometry</p>
         </div>
       </footer>
 
